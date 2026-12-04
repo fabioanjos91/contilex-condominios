@@ -58,3 +58,15 @@
 .cookie-choice{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-top:1px solid #e2e9ec}.cookie-choice strong,.cookie-choice small{display:block}.cookie-choice strong{font:700 12px Manrope;color:#193244}.cookie-choice small{font-size:10px;color:#637482;margin-top:4px;line-height:1.5}.cookie-choice input{width:19px;height:19px;accent-color:#24549b}.cookie-always{font-size:10px;color:#637482;white-space:nowrap}
 .cookie-actions{justify-content:flex-end;margin:15px 0 12px}.cookie-policy-link{display:inline-block}
 @media(max-width:700px){.cookie-banner{left:10px;right:10px;bottom:10px;display:block;padding:16px}.cookie-banner-actions{margin-top:13px}.cookie-banner-actions .cookie-button{flex:1}.cookie-dialog{padding:22px}.cookie-actions .cookie-button{flex:1}}
+
+
+/* SEO local — seção de administração de condomínios em Londrina */
+.local-seo{background:#f7f9fc;padding-top:76px;padding-bottom:76px}
+.local-seo .section-heading{max-width:820px;margin-bottom:28px}
+.local-seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.local-seo-grid article{padding:23px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.local-seo-grid h3{font:700 17px/1.35 Manrope;color:var(--navy);margin:0 0 10px}
+.local-seo-grid p{font-size:12px;line-height:1.75;color:var(--muted);min-height:64px}
+.local-seo-grid a,.local-seo-note a{font-size:11px;font-weight:700;color:var(--teal)}
+.local-seo-note{font-size:12px;color:var(--muted);margin:22px 0 0}
+@media(max-width:700px){.local-seo-grid{grid-template-columns:1fr}.local-seo-grid p{min-height:0}.local-seo{padding-top:60px;padding-bottom:60px}}
