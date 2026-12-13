@@ -103,17 +103,24 @@ document.addEventListener('click', event => {
 });
 showCookieBanner();
 
-// Cliques em WhatsApp: registra somente o evento e a página, nunca o telefone ou texto da mensagem.
-document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
-  link.addEventListener('click', () => {
-    track('click_whatsapp', {
-      page_path: window.location.pathname,
-      link_location: link.classList.contains('whatsapp-float') ? 'floating_button' : 'content_link'
-    });
+// Cliques em WhatsApp: registra apenas página e posição do link.
+// Não envia telefone, nome, texto da mensagem ou outros dados pessoais ao GA4.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href*="wa.me/"]');
+  if (!link) return;
+  let location = 'content_link';
+  if (link.classList.contains('whatsapp-float')) location = 'floating_button';
+  else if (link.closest('.contact-details, .contact-copy')) location = 'contact_section';
+  else if (link.closest('.footer-contact')) location = 'footer';
+  track('click_whatsapp', {
+    page_path: window.location.pathname,
+    link_location: location
   });
 });
 
-// O formulário prepara uma mensagem; o visitante ainda precisa confirmar o envio no WhatsApp.
+// O formulário apenas prepara uma mensagem: a conversão comercial só ocorre
+// quando o visitante confirma e envia a mensagem dentro do WhatsApp.
+// Por isso, registramos abertura/intenção, não um lead efetivamente recebido.
 const form = document.getElementById('lead-form');
 const status = document.getElementById('form-status');
 if (form) {
@@ -135,16 +142,13 @@ if (form) {
     }
     lines.push('', 'Enviei meus dados pelo formulário do site da Contilex.');
     const whatsappUrl = 'https://wa.me/5543988021267?text=' + encodeURIComponent(lines.join('\n'));
-    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    // Registra a intenção qualificada após validação e abertura solicitada do WhatsApp.
-    // Não significa que o visitante efetivamente enviou a mensagem.
-    track('generate_lead', {
+    // Abre a janela durante a interação do usuário para reduzir bloqueios de pop-up.
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    track('lead_form_whatsapp_open', {
       page_path: window.location.pathname,
       service_interest: String(data.get('service') || 'não informado'),
       form_name: 'solicitar_conversa'
     });
-    if (status) status.textContent = opened
-      ? 'O WhatsApp foi aberto com sua mensagem. Revise os dados e toque em Enviar para concluir o contato.'
-      : 'O navegador bloqueou a abertura do WhatsApp. Permita pop-ups ou acesse https://wa.me/5543988021267.';
+    if (status) status.textContent = 'O WhatsApp foi aberto com sua mensagem. Revise os dados e toque em Enviar para concluir o contato.';
   });
 }
