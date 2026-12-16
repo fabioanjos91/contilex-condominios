@@ -82,3 +82,28 @@
 .share-linkedin{background:#0a66c2}.share-facebook{background:#1877f2}.share-whatsapp{background:#25d366}
 .share-link:focus-visible{outline:3px solid #a9caf1;outline-offset:3px}
 @media(max-width:520px){.share-tools{align-items:flex-start;flex-direction:column;gap:10px}.share-links{gap:12px}}
+
+
+/* Ajustes de responsividade para tablets: navegação e rodapé */
+@media (min-width:701px) and (max-width:1100px){
+  .site-header{height:78px}
+  .nav-wrap{gap:18px}
+  .brand{gap:8px;flex:0 0 auto}
+  .brand-symbol{width:42px;height:42px}
+  .brand-text{font-size:17px;letter-spacing:1.3px}
+  .brand-text small{font-size:8px;letter-spacing:2.5px}
+  .menu-toggle{display:block;flex:0 0 auto;padding:8px 10px;border:1px solid #dce5f0;border-radius:5px;background:#fff;font-size:24px;line-height:1;cursor:pointer}
+  .main-nav{display:none;position:absolute;top:77px;left:0;right:0;background:#fff;padding:18px 24px 22px;box-shadow:0 15px 20px #102b4015;flex-direction:column;align-items:stretch;gap:14px;font-size:14px}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:7px 4px}
+  .main-nav .nav-cta{text-align:center;padding:12px 18px}
+  .footer-main{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(220px,1fr);align-items:start;gap:24px 36px}
+  .footer-main>.brand{align-self:start}
+  .footer-contact{min-width:0}
+  .footer-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 22px;padding-top:18px;border-top:1px solid #ffffff1a}
+  .footer-bottom{gap:12px;flex-wrap:wrap}
+}
+@media (min-width:701px) and (max-width:850px){
+  .footer-main{grid-template-columns:1fr 1.2fr;gap:22px}
+  .footer-links{gap:10px 18px}
+}
