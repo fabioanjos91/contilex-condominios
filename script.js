@@ -121,11 +121,31 @@ document.addEventListener('click', event => {
 // O formulário apenas prepara uma mensagem: a conversão comercial só ocorre
 // quando o visitante confirma e envia a mensagem dentro do WhatsApp.
 // Por isso, registramos abertura/intenção, não um lead efetivamente recebido.
+
+function validateBrazilianPhone(input) {
+  if (!input) return true;
+  const digits = input.value.replace(/\\D/g, '');
+  const validAreaCodes = new Set(['11','12','13','14','15','16','17','18','19','21','22','24','27','28','31','32','33','34','35','37','38','41','42','43','44','45','46','47','48','49','51','53','54','55','61','62','63','64','65','66','67','68','69','71','73','74','75','77','79','81','82','83','84','85','86','87','88','89','91','92','93','94','95','96','97','98','99']);
+  const areaCode = digits.slice(0, 2);
+  const localNumber = digits.slice(2);
+  const validLength = localNumber.length === 8 || localNumber.length === 9;
+  const validStart = localNumber.length === 9 ? localNumber.startsWith('9') : /^[2-5]/.test(localNumber);
+  const valid = validAreaCodes.has(areaCode) && validLength && validStart;
+  input.setCustomValidity(valid ? '' : 'Informe um telefone brasileiro válido, com DDD e número de celular ou fixo.');
+  return valid;
+}
+
 const form = document.getElementById('lead-form');
 const status = document.getElementById('form-status');
 if (form) {
+  const phoneInput = form.querySelector('[name="phone"]');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => validateBrazilianPhone(phoneInput));
+    phoneInput.addEventListener('blur', () => validateBrazilianPhone(phoneInput));
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (phoneInput) validateBrazilianPhone(phoneInput);
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const labels = {
