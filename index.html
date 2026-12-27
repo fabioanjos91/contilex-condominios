@@ -251,7 +251,7 @@
           <h3>Solicite uma conversa</h3><p>Preencha os dados para iniciar o contato.</p>
           <label for="name">Nome</label><input id="name" name="name" autocomplete="name" required placeholder="Seu nome">
           <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com.br">
-          <label for="phone">Telefone / WhatsApp</label><input id="phone" name="phone" autocomplete="tel" required placeholder="(43) 00000-0000">
+          <label for="phone">Telefone / WhatsApp</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-help" placeholder="(43) 99999-9999"><small id="phone-help" class="form-privacy">Informe um telefone brasileiro com DDD. Aceitamos celular ou telefone fixo.</small>
           <label for="type">Tipo de empreendimento</label><select id="type" name="type" required><option value="">Selecione</option><option>Condomínio residencial</option><option>Condomínio comercial</option><option>Empreendimento misto</option></select>
           <label for="service">Solução de interesse</label><select id="service" name="service" required><option value="">Selecione</option><option>Síndico profissional</option><option>Administração condominial</option><option>Ambos</option><option>Quero entender as opções</option></select>
           <label for="message">Como podemos ajudar? <small>(opcional)</small></label><textarea id="message" name="message" rows="3" placeholder="Conte brevemente sobre sua necessidade"></textarea>
