@@ -232,3 +232,13 @@ Para cada sessão, adicionar uma entrada com:
 - A rota abriu corretamente e renderizou cabeçalho, navegação, breadcrumb, hero com título “Vamos conversar sobre o seu condomínio?” e botão flutuante “Fale pelo WhatsApp”.
 - O formulário não aparece na área visível do print (está abaixo da dobra); portanto, ainda não há evidência de campos, validações ou envio.
 - Próxima ação: rolar a página até a seção do formulário e enviar captura completa dos campos antes de preencher. Em seguida testar validações locais com dados fictícios, sem enviar mensagens reais.
+
+
+### Auditoria dos campos e código do formulário — PR #8 — 2026-12-30
+- Capturas de tela mostram o formulário completo em `/solicitar-proposta/`: nome, nome do condomínio, bairro/cidade, quantidade aproximada de unidades, tipo de empreendimento, funcionários próprios, administradora atual, principal necessidade, telefone/WhatsApp, e-mail e informações adicionais; botão “Preparar mensagem no WhatsApp”.
+- Inspeção do HTML da branch `forms/validacao-contato` confirmou como obrigatórios: nome, bairro/cidade, tipo de empreendimento, principal necessidade e telefone. Nome do condomínio, unidades, funcionários, administradora, e-mail e informações adicionais são opcionais.
+- E-mail usa `type="email"`, portanto o navegador valida sintaxe quando preenchido; não há verificação de existência da caixa postal.
+- O telefone é validado por DDD brasileiro permitido, comprimento de 8 ou 9 dígitos e início compatível com fixo/celular. A mensagem é preparada para o WhatsApp `wa.me/5543988021267`; o visitante ainda precisa revisar e enviar manualmente.
+- Ponto de atenção confirmado no código: a função atual não normaliza prefixo internacional `+55`; ao remover caracteres não numéricos, os dígitos 55 passam a ser interpretados como DDD e a entrada tende a ser rejeitada. Testar e decidir correção antes do merge.
+- Ainda não foram realizados testes de submissão; screenshots comprovam somente renderização visual.
+- Próxima sequência de testes controlados: (1) tentar submeter vazio e confirmar bloqueio nos obrigatórios; (2) inserir telefone propositalmente inválido e confirmar mensagem; (3) testar telefone local válido com DDD; (4) testar e-mail inválido; (5) preencher campos fictícios e observar abertura da mensagem no WhatsApp, sem clicar em Enviar. Testar `+55` separadamente.
