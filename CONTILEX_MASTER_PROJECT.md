@@ -141,3 +141,35 @@ Para cada sessão, adicionar uma entrada com:
 4. Testar os formulários em navegador: e-mail malformado, e-mail plausível mas inexistente (limitação explicada), telefone malformado, telefone plausível mas inexistente (limitação explicada), DDD válido/inválido e telefone com `+55`.
 5. Revisar visualmente em celular e desktop, rodar verificações e só então submeter PRs para aprovação.
 6. Confirmar no painel Cloudflare qual commit está efetivamente publicado em produção.
+
+
+## 11. Correção da causa raiz dos builds — 2026-12-30
+
+### Diagnóstico confirmado pelo log do Cloudflare
+- Comando executado: `npx wrangler preview`.
+- A instalação de dependências concluiu com sucesso.
+- O Wrangler configurou a raiz do repositório (`.`) como diretório de assets e encontrou 2.082 arquivos.
+- Falha exata: `Asset too large`, pois `node_modules/workerd/bin/workerd` (127 MiB) excede o limite de 25 MiB por asset.
+- Causa raiz: dependências instaladas durante o build estavam sendo incluídas no conjunto de assets estáticos.
+
+### Correção aplicada em branches de PR — não publicada em produção
+- Consultada a documentação oficial de Workers Static Assets: Cloudflare orienta criar `.assetsignore` na raiz do diretório de assets, com padrões no formato gitignore.
+- Criado `.assetsignore` com:
+  - `**/node_modules`
+  - `**/.git`
+  - `**/.wrangler`
+- Commit no PR #7 / branch `perf/google-fonts-nonblocking`: `a0117b48114db1b712eed55c3b6f2e757d31eb18`.
+- Commit no PR #8 / branch `forms/validacao-contato`: `dd66e6b8ba3c302a796eb99d9c80f0ba5bf11080`.
+- A correção foi aplicada separadamente às duas branches para que cada preview possa ser reconstruído.
+- Não houve alteração em `main`, merge, deploy manual ou mudança na produção.
+
+### Situação após a correção
+- Commits foram enviados às duas branches.
+- Aguardando novos builds/previews automáticos do Cloudflare para confirmar que `.assetsignore` eliminou a inclusão de `node_modules`.
+- Os comentários de falha anteriores referem-se aos commits antigos; ainda não há evidência de sucesso dos novos builds nesta sessão.
+
+### Próxima ação
+1. Conferir no Cloudflare os novos builds dos PRs #7 e #8.
+2. Se ambos passarem, testar a prévia do PR #7 em desktop/mobile e executar PageSpeed.
+3. Testar funcionalmente os formulários do PR #8, inclusive números com `+55`, antes de qualquer merge.
+4. Manter produção intocada até revisão e autorização.
