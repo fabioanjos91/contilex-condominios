@@ -218,3 +218,10 @@ Para cada sessão, adicionar uma entrada com:
 - Branch: `forms/validacao-contato`; commit exibido abreviado como `3d75bbe`; mensagem: `fix: enable Wrangler previews for form validation branch`.
 - Duração total exibida: 43 s; etapas Initialization, Cloning, Installing e Deploying concluídas.
 - O print não mostra ainda a URL pública da prévia. Próxima ação: clicar em **Visit** no canto superior direito desta tela de build/branch para verificar se abre o preview da branch; confirmar o domínio/URL antes de testar. Se abrir o domínio de produção, fechar sem realizar alterações e localizar a URL de preview nos detalhes do PR/build.
+
+
+### Preview visual aberto — PR #8 — 2026-12-30
+- Usuário abriu com sucesso a URL de preview `forms-validacao-contato-contilex-condominios.fabiocorrea91.workers.dev`, confirmando que o preview da branch está acessível no navegador.
+- A página inicial renderizou com cabeçalho, navegação, hero e banner de consentimento de cookies. O banner apresenta opções Rejeitar, Configurar e Aceitar analíticos.
+- Evidência visual inicial não permite confirmar o funcionamento dos formulários nem o comportamento completo em resoluções menores.
+- Próxima ação orientada: dispensar o banner escolhendo Rejeitar (para não consentir com analytics durante o teste), clicar em Solicitar proposta e testar validações com dados fictícios. Não enviar mensagem real ao WhatsApp nem preencher dados pessoais de terceiros.
