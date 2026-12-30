@@ -242,3 +242,9 @@ Para cada sessão, adicionar uma entrada com:
 - Ponto de atenção confirmado no código: a função atual não normaliza prefixo internacional `+55`; ao remover caracteres não numéricos, os dígitos 55 passam a ser interpretados como DDD e a entrada tende a ser rejeitada. Testar e decidir correção antes do merge.
 - Ainda não foram realizados testes de submissão; screenshots comprovam somente renderização visual.
 - Próxima sequência de testes controlados: (1) tentar submeter vazio e confirmar bloqueio nos obrigatórios; (2) inserir telefone propositalmente inválido e confirmar mensagem; (3) testar telefone local válido com DDD; (4) testar e-mail inválido; (5) preencher campos fictícios e observar abertura da mensagem no WhatsApp, sem clicar em Enviar. Testar `+55` separadamente.
+
+
+### Teste funcional 1 — campos obrigatórios — 2026-12-30
+- Usuário testou o envio do formulário de proposta com todos os campos vazios e confirmou que o formulário rejeita/bloqueia a submissão.
+- Resultado: **aprovado** para o comportamento esperado de validação dos campos obrigatórios.
+- Próximo teste: preencher os campos obrigatórios com dados fictícios e inserir telefone propositalmente inválido para confirmar a validação específica do número, sem enviar mensagem real pelo WhatsApp.
