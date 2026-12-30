@@ -335,3 +335,16 @@ Para cada sessão, adicionar uma entrada com:
 - Alterações aplicadas somente na branch `forms/validacao-contato`, em commits separados por arquivo: `020a28f`, `348d5ab`, `105fa7a`, `b87afc9` e `95621d4`.
 - Estado: alterações preparadas/em PR #8, aguardando build Cloudflare e validação visual do usuário. Não houve merge nem alteração em produção.
 - Próxima ação: após build Ready/Deployed, conferir o preview em todas as páginas e verificar se a versão do símbolo fica visualmente consistente em cabeçalho e rodapé.
+
+## Referência oficial do logotipo Contilex
+
+Em 30/12/2026, o usuário forneceu a imagem de referência oficial do logotipo Contilex Condomínios (símbolo azul-marinho e azul-claro, acompanhado do nome CONTILEX CONDOMÍNIOS). Esta imagem passa a ser a referência visual para a identidade da marca em todas as páginas.
+
+![Logotipo de referência Contilex Condomínios](assets/contilex-logo.png)
+
+- Arquivo de referência existente no repositório: `assets/contilex-logo.png` (composição completa da marca).
+- Símbolo isolado atualmente referenciado pelos cabeçalhos/rodapés: `assets/contilex-simbolo.webp`.
+- Importante: a imagem fornecida pelo usuário deve prevalecer como referência visual. Não assumir que arquivos com nomes ou extensões diferentes são equivalentes sem inspecionar o conteúdo real.
+- Para o cabeçalho, usar o símbolo isolado correto ao lado do texto da marca, preservando a composição horizontal, proporções e alinhamento. Não inserir a composição vertical completa no espaço horizontal do cabeçalho.
+- Estado: referência visual registrada neste documento. A incorporação/seleção final do arquivo de símbolo correspondente e a validação visual em preview ainda estão pendentes; não declarar a logo corrigida até comparar o resultado com a imagem de referência.
+
