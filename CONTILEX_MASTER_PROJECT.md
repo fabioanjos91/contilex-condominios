@@ -211,3 +211,10 @@ Para cada sessão, adicionar uma entrada com:
 - PR #7 também teve build Ready registrado anteriormente, após a correção de `.assetsignore`.
 - Estado atual: ambos os PRs possuem evidência de build Ready em suas branches. Isso confirma a geração do build, mas ainda não substitui o teste funcional da URL de preview.
 - Próxima ação: abrir o botão/link **Build** do registro Ready do PR #8 para localizar e acessar a URL de preview; testar formulário da home e da página de proposta, validações de telefone/e-mail, fluxo WhatsApp e responsividade. Não fazer merge nem deploy em produção antes da validação.
+
+
+### Detalhe do build Ready do PR #8 — print de 30/12/2026
+- Página de detalhes do Cloudflare confirma Build `#1815092b` como concluído com sucesso (ícone verde).
+- Branch: `forms/validacao-contato`; commit exibido abreviado como `3d75bbe`; mensagem: `fix: enable Wrangler previews for form validation branch`.
+- Duração total exibida: 43 s; etapas Initialization, Cloning, Installing e Deploying concluídas.
+- O print não mostra ainda a URL pública da prévia. Próxima ação: clicar em **Visit** no canto superior direito desta tela de build/branch para verificar se abre o preview da branch; confirmar o domínio/URL antes de testar. Se abrir o domínio de produção, fechar sem realizar alterações e localizar a URL de preview nos detalhes do PR/build.
