@@ -267,3 +267,10 @@ Para cada sessão, adicionar uma entrada com:
 - Resultado: **aprovado** para validação sintática nativa do campo e-mail.
 - Limitação: esse teste não confirma que endereços sintaticamente válidos correspondem a caixas postais existentes.
 - Próximo teste: preencher e-mail com formato sintaticamente válido (ex.: `teste.contilex@example.com`) e confirmar que o formulário permite preparar a mensagem. Não enviar mensagem real.
+
+
+### Teste funcional 5 — e-mail sintaticamente válido — 2026-12-30
+- Usuário informou que o formulário aceitou `teste.contilex@example.com` e abriu o WhatsApp com a mensagem preparada.
+- Resultado: **aprovado** para validação sintática de e-mail válido e fluxo de preparação/abertura do WhatsApp. A mensagem não foi enviada.
+- Bateria executada até aqui: campos obrigatórios vazios rejeitados; telefone inválido rejeitado; telefone nacional válido aceito; e-mail inválido rejeitado; e-mail sintaticamente válido aceito.
+- Ponto pendente: testar telefone com prefixo internacional `+55`, que a inspeção estática do código indica ser rejeitado incorretamente; decidir e implementar normalização antes de merge.
