@@ -289,3 +289,11 @@ Para cada sessão, adicionar uma entrada com:
 - Não houve envio efetivo da mensagem pelo WhatsApp. O teste comprova apenas validação e abertura/preparação do fluxo, não recebimento de lead.
 - Estado: correção funcional reportada como aprovada pelo usuário no preview. PR #8 permanece sem merge; produção não foi alterada.
 - Próxima ação: confirmar que o novo build Cloudflare do commit `a7b0b2545ecf8e23eed39cee24deb9562d68092f` está Ready e revisar o PR/diff completo antes de solicitar autorização para merge.
+
+### Padronização visual da página de proposta — 2026-12-30
+- Comparação dos prints enviados pelo usuário identificou divergência na logo e nas fontes entre a página inicial e `/solicitar-proposta/`.
+- Inspeção do código confirmou que a home carregava `assets/contilex-simbolo.webp` e declarava as fontes Google DM Sans e Manrope; a página de proposta carregava `contilex-simbolo.png` e não declarava o carregamento dessas fontes.
+- Correção aplicada somente à branch `forms/validacao-contato`: a página de proposta passou a usar `/assets/contilex-simbolo.webp` no cabeçalho e rodapé e recebeu os mesmos links de carregamento DM Sans e Manrope usados pela home.
+- Commit: `69256a572a556203ca74b4862a835c6e7b8aacfb` (`fix: align proposal page brand assets and fonts`).
+- Estado: alteração preparada/em PR; aguarda build automático e validação visual do usuário no preview. Não houve merge, deploy manual ou alteração em produção.
+- Próxima ação: confirmar build Ready e comparar cabeçalho/logo/tipografia da home e da página de proposta em desktop e mobile. Se a logo WebP não carregar, revisar a existência do arquivo na branch antes de qualquer ajuste.
