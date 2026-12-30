@@ -225,3 +225,10 @@ Para cada sessão, adicionar uma entrada com:
 - A página inicial renderizou com cabeçalho, navegação, hero e banner de consentimento de cookies. O banner apresenta opções Rejeitar, Configurar e Aceitar analíticos.
 - Evidência visual inicial não permite confirmar o funcionamento dos formulários nem o comportamento completo em resoluções menores.
 - Próxima ação orientada: dispensar o banner escolhendo Rejeitar (para não consentir com analytics durante o teste), clicar em Solicitar proposta e testar validações com dados fictícios. Não enviar mensagem real ao WhatsApp nem preencher dados pessoais de terceiros.
+
+
+### Página de solicitação de proposta — inspeção visual inicial — 2026-12-30
+- URL de preview observada: `https://forms-validacao-contato-contilex-condominios.fabiocorrea91.workers.dev/solicitar-proposta/`.
+- A rota abriu corretamente e renderizou cabeçalho, navegação, breadcrumb, hero com título “Vamos conversar sobre o seu condomínio?” e botão flutuante “Fale pelo WhatsApp”.
+- O formulário não aparece na área visível do print (está abaixo da dobra); portanto, ainda não há evidência de campos, validações ou envio.
+- Próxima ação: rolar a página até a seção do formulário e enviar captura completa dos campos antes de preencher. Em seguida testar validações locais com dados fictícios, sem enviar mensagens reais.
