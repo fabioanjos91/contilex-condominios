@@ -103,3 +103,41 @@ Para cada sessão, adicionar uma entrada com:
 - Resultado: preparado / em PR / integrado / publicado / validado em produção:
 - Riscos ou pendências:
 - Próxima ação exata:
+
+
+## 10. Verificação de continuidade — 2026-12-30
+
+### Estado confirmado no GitHub
+- Branch padrão: `main`.
+- Último commit de `main` observado nesta verificação: `4e34fcf2c406042f9311b7f526c8d19946e8069b` (criação deste documento mestre).
+- PRs #1 a #6: fechados e integrados. **Correção da anotação anterior:** PR #2 está integrado, não pendente.
+- PR #7: aberto, branch `perf/google-fonts-nonblocking`, head `618185c0a357a8919f67cbd9cf9df0823c3ae1a7`; ao consultar os metadados atuais, GitHub informou `mergeable=true`. Alterações em `index.html`, `package.json` e `wrangler.toml`.
+- PR #8: aberto, branch `forms/validacao-contato`, head `109b8f24b824a1818cf295feb9a3d9a921aa7fa2`; ao consultar os metadados atuais, GitHub informou `mergeable=true`. Alterações em `index.html`, `script.js` e `solicitar-proposta/index.html`.
+- Branches dos PRs #7 e #8 existem no repositório.
+- Não foram encontrados GitHub Actions workflow runs associados aos dois commits consultados.
+
+### Cloudflare — evidência registrada nos comentários dos PRs
+- O bot do Cloudflare registrou build **Failed / Not deployed** para o PR #7, commit `618185c`, em 27/12/2026 19:56 UTC.
+- O bot do Cloudflare registrou build **Failed / Not deployed** para o PR #8, commit `109b8f2`, em 27/12/2026 20:43 UTC.
+- Portanto, nenhum desses PRs deve ser considerado publicado com base nessas evidências. O estado atual do deployment de produção ainda precisa ser confirmado diretamente no painel Cloudflare; não foi possível validar esse painel nesta sessão.
+
+### Verificação pública do site em 2026-12-30
+- A página inicial pública e a página `/solicitar-proposta/` responderam e foram rastreadas.
+- O conteúdo público rastreado ainda exibe a versão anterior dos formulários, sem as mensagens de orientação e alterações de validação propostas no PR #8. Isso é compatível com o status de preview falho/“Not deployed” do PR, mas não substitui a confirmação do deployment ativo no Cloudflare.
+- Página inicial: https://www.contilexcondominios.com.br/
+- Solicitação de proposta: https://www.contilexcondominios.com.br/solicitar-proposta/
+
+### Avaliação técnica preliminar do PR #8 — não aprovado ainda
+- O PR implementa validação de formato para telefone brasileiro (DDD + 8 ou 9 dígitos) nos dois formulários e usa validação nativa HTML para formato de e-mail.
+- A validação **não confirma existência real**, titularidade ou disponibilidade de telefone/e-mail. Um telefone inexistente mas com formato plausível, ou um e-mail sintaticamente válido mas que não existe, ainda pode passar pela validação e ser incluído na mensagem do WhatsApp.
+- O fluxo atual prepara a mensagem e depende de o visitante confirmar o envio no WhatsApp; a ação não representa confirmação de lead recebido pela Contilex.
+- Ponto de teste adicional: avaliar entrada de telefone com prefixo internacional `+55`, pois a função atual remove caracteres não numéricos e interpreta os dois primeiros dígitos como DDD; nesse formato, o prefixo pode provocar rejeição incorreta.
+- Não foi feito merge, deploy, edição de código ou alteração em produção nesta verificação.
+
+### Próxima ação exata
+1. Abrir os logs do build falho do PR #7 e identificar a causa raiz antes de qualquer alteração.
+2. Abrir os logs do build falho do PR #8 e identificar se a falha é a mesma ou independente.
+3. Corrigir a causa de build em branches separadas, sem misturar a revisão funcional dos formulários com a otimização de fontes.
+4. Testar os formulários em navegador: e-mail malformado, e-mail plausível mas inexistente (limitação explicada), telefone malformado, telefone plausível mas inexistente (limitação explicada), DDD válido/inválido e telefone com `+55`.
+5. Revisar visualmente em celular e desktop, rodar verificações e só então submeter PRs para aprovação.
+6. Confirmar no painel Cloudflare qual commit está efetivamente publicado em produção.
