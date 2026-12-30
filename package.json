@@ -1,0 +1,7 @@
+{
+  "name": "contilex-condominios",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.135.0"
+  }
+}
