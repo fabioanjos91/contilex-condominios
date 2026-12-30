@@ -201,3 +201,13 @@ Para cada sessão, adicionar uma entrada com:
 - Aguardar o novo build automático do Cloudflare para o PR #8.
 - Confirmar que o comando `npx wrangler preview` passa e que o build fica Ready.
 - Depois testar a URL de preview e os formulários, sem integrar até a revisão funcional.
+
+
+## 14. PR #8 preview build aprovado — 2026-12-30
+
+- Print do Cloudflare recebido em 30/12 mostra, na branch `forms/validacao-contato`, o commit/build `6d4a0e39`, mensagem `fix: enable Wrangler previews for form validation branch`, status **Ready**, duração 32 s.
+- A correção do bloco `[previews]` eliminou o erro de configuração e o build concluiu com sucesso.
+- O build anterior `fix: exclude build dependencies from static assets` permanece Failed no histórico; o novo build Ready é o resultado relevante.
+- PR #7 também teve build Ready registrado anteriormente, após a correção de `.assetsignore`.
+- Estado atual: ambos os PRs possuem evidência de build Ready em suas branches. Isso confirma a geração do build, mas ainda não substitui o teste funcional da URL de preview.
+- Próxima ação: abrir o botão/link **Build** do registro Ready do PR #8 para localizar e acessar a URL de preview; testar formulário da home e da página de proposta, validações de telefone/e-mail, fluxo WhatsApp e responsividade. Não fazer merge nem deploy em produção antes da validação.
