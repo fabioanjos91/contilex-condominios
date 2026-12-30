@@ -254,3 +254,9 @@ Para cada sessão, adicionar uma entrada com:
 - Usuário informou que o formulário rejeitou o telefone fictício inválido `123456`.
 - Resultado: **aprovado** para rejeição de número fora do formato esperado.
 - Próximo teste: inserir telefone brasileiro válido com DDD no formato nacional (ex.: `(43) 98802-1267`) e confirmar que a validação permite preparar a mensagem, sem efetivamente enviar pelo WhatsApp.
+
+
+### Teste funcional 3 — telefone brasileiro válido — 2026-12-30
+- Usuário informou que o formulário aceitou o telefone nacional válido `(43) 98802-1267` e abriu o WhatsApp com a mensagem preparada.
+- Resultado: **aprovado** para validação do formato nacional e geração/abertura do fluxo WhatsApp. O usuário não enviou a mensagem; recebimento do lead não foi testado.
+- Próximo teste: preencher o campo e-mail com formato inválido (ex.: `teste@`) e tentar preparar a mensagem. Esperado: navegador/formulário bloquear antes de abrir o WhatsApp. Depois testar e-mail sintaticamente válido e seguir sem enviar a mensagem.
