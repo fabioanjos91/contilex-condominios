@@ -181,3 +181,23 @@ Para cada sessão, adicionar uma entrada com:
 - Branch `forms/validacao-contato` (PR #8): novo build com a mesma mensagem `fix: exclude build dependencies from static assets`, status **Failed**, duração 23 s. Evidência visual recebida em 30/12. O erro atual não pode ser determinado pelo print da lista; é necessário abrir esse build e capturar o log completo.
 - Os builds anteriores continuam listados como Failed/Skipped; não devem ser confundidos com os novos.
 - Próxima ação: abrir o build mais recente Failed da branch `forms/validacao-contato`, usar Copy build log e registrar o erro exato. Em paralelo, abrir o build Ready do PR #7 para obter e testar o preview. Não fazer merge nem alterar produção até concluir validação.
+
+
+## 13. Correção do segundo erro de preview — 2026-12-30
+
+### Causa confirmada no PR #8
+- Log de 30/12/2026 17:37 UTC: `npx wrangler preview` falhou porque a configuração Wrangler não continha o bloco `[previews]`.
+- Inspeção comparativa confirmou:
+  - Branch `forms/validacao-contato`: `wrangler.toml` continha apenas nome, compatibility_date e `[assets]`.
+  - Branch `perf/google-fonts-nonblocking`: já continha `[previews]`.
+- A diferença ocorreu porque as branches dos PRs são independentes e o PR #8 não incorporou a configuração adicionada no PR #7.
+
+### Correção aplicada
+- Adicionado bloco vazio `[previews]` ao `wrangler.toml` da branch `forms/validacao-contato`, mantendo as demais configurações intactas.
+- Commit de correção: `3d75bbebf778bb695e7cc67883b4e71d3b588311`.
+- Alteração restrita à branch do PR #8. Nenhuma alteração em `main`, merge ou deploy de produção.
+
+### Próxima validação
+- Aguardar o novo build automático do Cloudflare para o PR #8.
+- Confirmar que o comando `npx wrangler preview` passa e que o build fica Ready.
+- Depois testar a URL de preview e os formulários, sem integrar até a revisão funcional.
