@@ -297,3 +297,10 @@ Para cada sessão, adicionar uma entrada com:
 - Commit: `69256a572a556203ca74b4862a835c6e7b8aacfb` (`fix: align proposal page brand assets and fonts`).
 - Estado: alteração preparada/em PR; aguarda build automático e validação visual do usuário no preview. Não houve merge, deploy manual ou alteração em produção.
 - Próxima ação: confirmar build Ready e comparar cabeçalho/logo/tipografia da home e da página de proposta em desktop e mobile. Se a logo WebP não carregar, revisar a existência do arquivo na branch antes de qualquer ajuste.
+
+### Confirmação de preview atualizado após padronização visual — 2026-12-30
+- Verificação do comentário mais recente do Cloudflare no PR #8 confirmou deployment de preview **Deployed** para o commit `69256a572a556203ca74b4862a835c6e7b8aacfb`.
+- Nova URL de preview reportada pelo Cloudflare: `https://e2a1addf-contilex-condominios.fabiocorrea91.workers.dev`.
+- A URL anteriormente compartilhada (`https://forms-validacao-contato-contilex-condominios.fabiocorrea91.workers.dev`) não é a URL associada ao deployment mais recente. A ausência de mudanças observada pelo usuário pode decorrer de estar abrindo o endereço anterior; orientar teste exclusivamente na nova URL e recarregamento forçado.
+- O conteúdo da branch foi conferido no GitHub: `solicitar-proposta/index.html` contém os links de carregamento DM Sans/Manrope e duas referências a `contilex-simbolo.webp`, sem referência ao PNG.
+- Estado: commit visual está **deployado em preview**, mas ainda não validado visualmente pelo usuário. PR #8 segue aberto e sem merge; produção não foi alterada.
