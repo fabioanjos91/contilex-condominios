@@ -304,3 +304,10 @@ Para cada sessão, adicionar uma entrada com:
 - A URL anteriormente compartilhada (`https://forms-validacao-contato-contilex-condominios.fabiocorrea91.workers.dev`) não é a URL associada ao deployment mais recente. A ausência de mudanças observada pelo usuário pode decorrer de estar abrindo o endereço anterior; orientar teste exclusivamente na nova URL e recarregamento forçado.
 - O conteúdo da branch foi conferido no GitHub: `solicitar-proposta/index.html` contém os links de carregamento DM Sans/Manrope e duas referências a `contilex-simbolo.webp`, sem referência ao PNG.
 - Estado: commit visual está **deployado em preview**, mas ainda não validado visualmente pelo usuário. PR #8 segue aberto e sem merge; produção não foi alterada.
+
+### Ajuste fino da logo após padronização tipográfica — 2026-12-30
+- Usuário confirmou que as fontes da página de proposta ficaram padronizadas, mas observou que a logo exibida após a troca para WebP ficou visualmente estranha.
+- Para preservar a marca exibida originalmente na página de proposta, foi revertida apenas a extensão do arquivo do símbolo no cabeçalho e rodapé para `/assets/contilex-simbolo.png`; as declarações de carregamento das fontes DM Sans e Manrope foram mantidas.
+- Commit na branch `forms/validacao-contato`: `ce5718b185e4724c61c5e6a3baaa0058f54ac12a` (`fix: restore proposal page logo asset`).
+- Estado: alteração preparada/em PR, aguardando build e nova validação visual no preview. Não houve merge nem alteração em produção.
+- Próxima ação: abrir a URL de preview atualizada após o novo deployment e confirmar se a logo voltou ao aspecto esperado, mantendo as fontes padronizadas.
