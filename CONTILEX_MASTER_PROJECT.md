@@ -274,3 +274,11 @@ Para cada sessão, adicionar uma entrada com:
 - Resultado: **aprovado** para validação sintática de e-mail válido e fluxo de preparação/abertura do WhatsApp. A mensagem não foi enviada.
 - Bateria executada até aqui: campos obrigatórios vazios rejeitados; telefone inválido rejeitado; telefone nacional válido aceito; e-mail inválido rejeitado; e-mail sintaticamente válido aceito.
 - Ponto pendente: testar telefone com prefixo internacional `+55`, que a inspeção estática do código indica ser rejeitado incorretamente; decidir e implementar normalização antes de merge.
+
+### Teste funcional 6 — telefone com prefixo internacional `+55` — 2026-12-30
+- Usuário testou `+55 (43) 98802-1267` e informou que o formulário bloqueou a entrada.
+- Diagnóstico confirmado na função `validateBrazilianPhone` de `script.js`: a rotina removia a pontuação, mas interpretava os dois primeiros dígitos (`55`) como DDD, causando rejeição incorreta.
+- Correção aplicada somente na branch `forms/validacao-contato`: a função agora remove o prefixo `55` quando a entrada tem 12 ou 13 dígitos e começa com 55, preservando a validação de DDD e número local. Números nacionais de 10 ou 11 dígitos continuam sendo tratados sem remoção.
+- Commit da correção: `a7b0b2545ecf8e23eed39cee24deb9562d68092f` (`fix: accept Brazilian phone numbers with country code`).
+- Estado: correção **preparada/em PR**, ainda sem novo teste do usuário e sem confirmação do build automático Cloudflare. Não houve merge, deploy manual ou alteração no código de produção.
+- Próxima ação: aguardar o build da branch PR #8 ficar Ready; reabrir a URL de preview e repetir o teste com `+55 (43) 98802-1267`. Confirmar também que `(43) 98802-1267` continua aceito. Não enviar mensagem real pelo WhatsApp. Só considerar a correção validada após o teste no preview.
