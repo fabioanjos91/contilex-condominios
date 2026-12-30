@@ -282,3 +282,10 @@ Para cada sessão, adicionar uma entrada com:
 - Commit da correção: `a7b0b2545ecf8e23eed39cee24deb9562d68092f` (`fix: accept Brazilian phone numbers with country code`).
 - Estado: correção **preparada/em PR**, ainda sem novo teste do usuário e sem confirmação do build automático Cloudflare. Não houve merge, deploy manual ou alteração no código de produção.
 - Próxima ação: aguardar o build da branch PR #8 ficar Ready; reabrir a URL de preview e repetir o teste com `+55 (43) 98802-1267`. Confirmar também que `(43) 98802-1267` continua aceito. Não enviar mensagem real pelo WhatsApp. Só considerar a correção validada após o teste no preview.
+
+### Reteste funcional 7 — telefone com prefixo internacional `+55` — 2026-12-30
+- Após a correção no commit `a7b0b2545ecf8e23eed39cee24deb9562d68092f`, o usuário repetiu o teste no preview e confirmou que o fluxo abriu.
+- Resultado informado: WhatsApp abriu com a mensagem preparada para o telefone informado; considerar aprovado o aceite do formato internacional no fluxo de interface, sujeito à confirmação do conteúdo da mensagem se necessário.
+- Não houve envio efetivo da mensagem pelo WhatsApp. O teste comprova apenas validação e abertura/preparação do fluxo, não recebimento de lead.
+- Estado: correção funcional reportada como aprovada pelo usuário no preview. PR #8 permanece sem merge; produção não foi alterada.
+- Próxima ação: confirmar que o novo build Cloudflare do commit `a7b0b2545ecf8e23eed39cee24deb9562d68092f` está Ready e revisar o PR/diff completo antes de solicitar autorização para merge.
