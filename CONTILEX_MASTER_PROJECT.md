@@ -327,3 +327,11 @@ Para cada sessão, adicionar uma entrada com:
 - Commit: `fb81202ba3d36544a3f152a7fb9df460637929f5` (`style: align homepage hero colors with brand palette`).
 - Estado: preparado/em PR #8, aguardando build Cloudflare e validação visual do usuário. Não houve merge nem alteração em produção.
 - Próxima ação: conferir o preview emitido pelo Cloudflare para `fb81202` e comparar os banners da home e da página institucional; verificar contraste e leitura do texto.
+
+### Padronização global do logotipo — 2026-12-30
+- Usuário aprovou a padronização de tipografia e cores e solicitou corrigir a divergência de logo observada entre a página inicial e as páginas internas.
+- A home usa `assets/contilex-simbolo.webp`, enquanto as páginas internas usavam `/assets/contilex-simbolo.png`, resultando em versões visuais diferentes.
+- Atualizadas as referências de logo no cabeçalho e rodapé das páginas `sobre-a-contilex/`, `sindico-profissional-londrina/`, `gestao-condominial/`, `conteudos/` e `solicitar-proposta/` para `/assets/contilex-simbolo.webp`, o mesmo asset da home.
+- Alterações aplicadas somente na branch `forms/validacao-contato`, em commits separados por arquivo: `020a28f`, `348d5ab`, `105fa7a`, `b87afc9` e `95621d4`.
+- Estado: alterações preparadas/em PR #8, aguardando build Cloudflare e validação visual do usuário. Não houve merge nem alteração em produção.
+- Próxima ação: após build Ready/Deployed, conferir o preview em todas as páginas e verificar se a versão do símbolo fica visualmente consistente em cabeçalho e rodapé.
