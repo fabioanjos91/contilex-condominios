@@ -311,3 +311,11 @@ Para cada sessão, adicionar uma entrada com:
 - Commit na branch `forms/validacao-contato`: `ce5718b185e4724c61c5e6a3baaa0058f54ac12a` (`fix: restore proposal page logo asset`).
 - Estado: alteração preparada/em PR, aguardando build e nova validação visual no preview. Não houve merge nem alteração em produção.
 - Próxima ação: abrir a URL de preview atualizada após o novo deployment e confirmar se a logo voltou ao aspecto esperado, mantendo as fontes padronizadas.
+
+### Padronização tipográfica global — 2026-12-30
+- Usuário definiu explicitamente que a tipografia atualmente exibida na página inicial é o padrão oficial a ser mantido em todo o site.
+- Inspeção do código confirmou que `styles.css` já define DM Sans como fonte de corpo e Manrope para títulos/destaques, mas algumas páginas internas não carregavam os arquivos do Google Fonts; por isso podiam renderizar fontes substitutas.
+- Correção aplicada na branch `forms/validacao-contato`: adicionada importação global de DM Sans (400–700) e Manrope (400–800) no início de `styles.css`, que é compartilhado pelas páginas. A home e a página de proposta mantêm seus links explícitos já existentes.
+- Commit: `c74e9b5aaf5b6d0f78f784efc37f4e750d3ac303` (`fix: load brand typography across all pages`).
+- Estado: preparado/em PR #8, aguardando build Cloudflare e validação visual em diferentes páginas. Não houve merge nem alteração em produção.
+- Próxima ação: usar a URL de preview emitida pelo Cloudflare para o commit `c74e9b5`, comparar a home, `/solicitar-proposta/` e ao menos uma página interna (ex.: `/gestao-condominial/`). O padrão a preservar é DM Sans no corpo e Manrope em títulos/destaques, conforme a home.
