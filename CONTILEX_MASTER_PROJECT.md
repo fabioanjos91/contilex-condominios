@@ -248,3 +248,9 @@ Para cada sessão, adicionar uma entrada com:
 - Usuário testou o envio do formulário de proposta com todos os campos vazios e confirmou que o formulário rejeita/bloqueia a submissão.
 - Resultado: **aprovado** para o comportamento esperado de validação dos campos obrigatórios.
 - Próximo teste: preencher os campos obrigatórios com dados fictícios e inserir telefone propositalmente inválido para confirmar a validação específica do número, sem enviar mensagem real pelo WhatsApp.
+
+
+### Teste funcional 2 — telefone inválido — 2026-12-30
+- Usuário informou que o formulário rejeitou o telefone fictício inválido `123456`.
+- Resultado: **aprovado** para rejeição de número fora do formato esperado.
+- Próximo teste: inserir telefone brasileiro válido com DDD no formato nacional (ex.: `(43) 98802-1267`) e confirmar que a validação permite preparar a mensagem, sem efetivamente enviar pelo WhatsApp.
