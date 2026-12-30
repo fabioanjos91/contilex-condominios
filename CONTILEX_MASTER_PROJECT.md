@@ -319,3 +319,11 @@ Para cada sessão, adicionar uma entrada com:
 - Commit: `c74e9b5aaf5b6d0f78f784efc37f4e750d3ac303` (`fix: load brand typography across all pages`).
 - Estado: preparado/em PR #8, aguardando build Cloudflare e validação visual em diferentes páginas. Não houve merge nem alteração em produção.
 - Próxima ação: usar a URL de preview emitida pelo Cloudflare para o commit `c74e9b5`, comparar a home, `/solicitar-proposta/` e ao menos uma página interna (ex.: `/gestao-condominial/`). O padrão a preservar é DM Sans no corpo e Manrope em títulos/destaques, conforme a home.
+
+### Padronização de cores dos banners principais — 2026-12-30
+- Usuário aprovou a tipografia global após o commit `c74e9b5` e solicitou padronização das cores, usando como referência o segundo print (banner interno azul-marinho).
+- Inspeção do CSS identificou que o hero da página inicial mantinha um gradiente azul-petróleo/verde-azulado, enquanto os banners internos usavam o gradiente da paleta institucional `var(--navy)` → `var(--navy2)`.
+- Correção aplicada na branch `forms/validacao-contato`, em `styles.css`: o overlay do hero da página inicial agora usa `linear-gradient(115deg,var(--navy),var(--navy2))`, alinhando o banner inicial ao padrão dos banners internos. Demais elementos e cores de conteúdo não foram alterados.
+- Commit: `fb81202ba3d36544a3f152a7fb9df460637929f5` (`style: align homepage hero colors with brand palette`).
+- Estado: preparado/em PR #8, aguardando build Cloudflare e validação visual do usuário. Não houve merge nem alteração em produção.
+- Próxima ação: conferir o preview emitido pelo Cloudflare para `fb81202` e comparar os banners da home e da página institucional; verificar contraste e leitura do texto.
