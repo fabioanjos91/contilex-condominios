@@ -260,3 +260,10 @@ Para cada sessão, adicionar uma entrada com:
 - Usuário informou que o formulário aceitou o telefone nacional válido `(43) 98802-1267` e abriu o WhatsApp com a mensagem preparada.
 - Resultado: **aprovado** para validação do formato nacional e geração/abertura do fluxo WhatsApp. O usuário não enviou a mensagem; recebimento do lead não foi testado.
 - Próximo teste: preencher o campo e-mail com formato inválido (ex.: `teste@`) e tentar preparar a mensagem. Esperado: navegador/formulário bloquear antes de abrir o WhatsApp. Depois testar e-mail sintaticamente válido e seguir sem enviar a mensagem.
+
+
+### Teste funcional 4 — e-mail com formato inválido — 2026-12-30
+- Usuário informou que o formulário bloqueou a tentativa com o valor `teste@`.
+- Resultado: **aprovado** para validação sintática nativa do campo e-mail.
+- Limitação: esse teste não confirma que endereços sintaticamente válidos correspondem a caixas postais existentes.
+- Próximo teste: preencher e-mail com formato sintaticamente válido (ex.: `teste.contilex@example.com`) e confirmar que o formulário permite preparar a mensagem. Não enviar mensagem real.
