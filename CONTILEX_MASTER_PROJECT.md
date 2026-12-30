@@ -348,3 +348,7 @@ Em 30/12/2026, o usuário forneceu a imagem de referência oficial do logotipo C
 - Para o cabeçalho, usar o símbolo isolado correto ao lado do texto da marca, preservando a composição horizontal, proporções e alinhamento. Não inserir a composição vertical completa no espaço horizontal do cabeçalho.
 - Estado: referência visual registrada neste documento. A incorporação/seleção final do arquivo de símbolo correspondente e a validação visual em preview ainda estão pendentes; não declarar a logo corrigida até comparar o resultado com a imagem de referência.
 
+### Confirmação do usuário sobre a referência oficial da logo — 2026-12-30
+- Usuário confirmou explicitamente que a imagem enviada por ele é a referência visual aprovada para o logotipo oficial da Contilex Condomínios.
+- Esta aprovação valida a imagem de referência, não a implementação visual atual do site. A correção técnica da logo nos cabeçalhos/rodapés e a validação do preview continuam pendentes.
+- Manter como requisito: símbolo correto extraído/identificado a partir da referência, composição horizontal com o nome da marca no cabeçalho e proporções consistentes em todas as páginas.
