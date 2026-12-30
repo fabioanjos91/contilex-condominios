@@ -173,3 +173,11 @@ Para cada sessão, adicionar uma entrada com:
 2. Se ambos passarem, testar a prévia do PR #7 em desktop/mobile e executar PageSpeed.
 3. Testar funcionalmente os formulários do PR #8, inclusive números com `+55`, antes de qualquer merge.
 4. Manter produção intocada até revisão e autorização.
+
+
+## 12. Resultado dos novos builds após .assetsignore — 2026-12-30 (prints do Cloudflare enviados pelo usuário)
+
+- Branch `perf/google-fonts-nonblocking` (PR #7): novo build do commit exibido como `2f7b872c`, mensagem `fix: exclude build dependencies from static assets`, status **Ready**, duração 22 s. Evidência visual recebida em 30/12. A correção do empacotamento aparenta ter resolvido a falha de build nessa branch. Ainda falta abrir o build Ready e validar a URL de preview, conteúdo e visual em desktop/mobile; não houve merge.
+- Branch `forms/validacao-contato` (PR #8): novo build com a mesma mensagem `fix: exclude build dependencies from static assets`, status **Failed**, duração 23 s. Evidência visual recebida em 30/12. O erro atual não pode ser determinado pelo print da lista; é necessário abrir esse build e capturar o log completo.
+- Os builds anteriores continuam listados como Failed/Skipped; não devem ser confundidos com os novos.
+- Próxima ação: abrir o build mais recente Failed da branch `forms/validacao-contato`, usar Copy build log e registrar o erro exato. Em paralelo, abrir o build Ready do PR #7 para obter e testar o preview. Não fazer merge nem alterar produção até concluir validação.
