@@ -57,10 +57,7 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#inicio" aria-label="Contilex Condomínios - início">
-        <img class="brand-symbol" src="assets/contilex-simbolo.webp" alt="" aria-hidden="true">
-        <span class="brand-text">CONTILEX<small>CONDOMÍNIOS</small></span>
-      </a>
+      <a class="brand" href="#inicio" aria-label="Contilex Condomínios - início"><img class="brand-logo" src="/assets/contilex-logo-horizontal.png" alt="Contilex Condomínios"></a>
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="/sindico-profissional-londrina/">Síndico profissional</a>
@@ -251,7 +248,7 @@
           <h3>Solicite uma conversa</h3><p>Preencha os dados para iniciar o contato.</p>
           <label for="name">Nome</label><input id="name" name="name" autocomplete="name" required placeholder="Seu nome">
           <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com.br">
-          <label for="phone">Telefone / WhatsApp</label><input id="phone" name="phone" autocomplete="tel" required placeholder="(43) 00000-0000">
+          <label for="phone">Telefone / WhatsApp</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-help" placeholder="(43) 99999-9999"><small id="phone-help" class="form-privacy">Informe um telefone brasileiro com DDD. Aceitamos celular ou telefone fixo.</small>
           <label for="type">Tipo de empreendimento</label><select id="type" name="type" required><option value="">Selecione</option><option>Condomínio residencial</option><option>Condomínio comercial</option><option>Empreendimento misto</option></select>
           <label for="service">Solução de interesse</label><select id="service" name="service" required><option value="">Selecione</option><option>Síndico profissional</option><option>Administração condominial</option><option>Ambos</option><option>Quero entender as opções</option></select>
           <label for="message">Como podemos ajudar? <small>(opcional)</small></label><textarea id="message" name="message" rows="3" placeholder="Conte brevemente sobre sua necessidade"></textarea>
@@ -265,7 +262,7 @@
 
   <footer class="site-footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#inicio"><img class="brand-symbol" src="assets/contilex-simbolo.webp" alt="" aria-hidden="true"><span class="brand-text">CONTILEX<small>CONDOMÍNIOS</small></span></a>
+      <a class="brand brand-footer" href="#inicio"><img class="brand-logo" src="/assets/contilex-logo-horizontal.png" alt="Contilex Condomínios"></a>
       <div class="footer-contact">
         <p>Transparência nas decisões.<br>Responsabilidade na gestão.<br>Proximidade no atendimento.</p>
         <a href="tel:+554333047545">(43) 3304-7545</a>
