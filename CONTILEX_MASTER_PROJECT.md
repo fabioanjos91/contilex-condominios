@@ -352,3 +352,11 @@ Em 30/12/2026, o usuário forneceu a imagem de referência oficial do logotipo C
 - Usuário confirmou explicitamente que a imagem enviada por ele é a referência visual aprovada para o logotipo oficial da Contilex Condomínios.
 - Esta aprovação valida a imagem de referência, não a implementação visual atual do site. A correção técnica da logo nos cabeçalhos/rodapés e a validação do preview continuam pendentes.
 - Manter como requisito: símbolo correto extraído/identificado a partir da referência, composição horizontal com o nome da marca no cabeçalho e proporções consistentes em todas as páginas.
+
+
+### Aprovação da composição horizontal da logo — 2026-12-31
+- Usuário aprovou a proposta de composição horizontal preparada a partir da imagem oficial de referência.
+- Arquivo de trabalho gerado: `contilex-logo-horizontal.png` (460 × 104 px, PNG com transparência). A composição foi exportada também em WebP otimizado para avaliação técnica.
+- **Escopo da aprovação:** aprovação visual da composição horizontal apresentada; não equivale a aprovação de publicação em produção.
+- Estado técnico nesta sessão: arquivo gerado e aprovado pelo usuário, mas ainda não incorporado ao repositório nem aplicado aos templates do site. O PR #8 permanece aberto, sem merge; não houve alteração em produção.
+- Próxima ação: incorporar o asset aprovado à branch `forms/validacao-contato`, substituir o conjunto atual de símbolo + texto nos cabeçalhos e rodapés por um único lockup horizontal responsivo, revisar dimensões/alt text e validar em preview em desktop e mobile. Depois atualizar este documento com commit, URL e evidência do preview.
